@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    img {
+      width: 200px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background-color: #999;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <!-- GIF -->
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="cute gif">
+
+    <h1>Babe Will you be my Valentine? 💖</h1>
+    <button id="yes" onclick="yesClicked()">Yes 😍</button>
+    <button id="no">No 🙄</button>
+  </div>
+
+ <script>
+  const noButton = document.getElementById("no");
+  const box = document.querySelector(".box");
+  let lastMove = 0;
+
+  function moveButtonSafe() {
+    const now = Date.now();
+    if (now - lastMove < 300) return;
+    lastMove = now;
+
+    const boxRect = box.getBoundingClientRect();
+    const btnRect = noButton.getBoundingClientRect();
+
+    const maxX = box.clientWidth - btnRect.width;
+    const maxY = box.clientHeight - btnRect.height;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+  }
+
+  noButton.addEventListener("mouseenter", moveButtonSafe);
+  noButton.addEventListener("touchstart", moveButtonSafe);
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="text-align:center; color:white;">
+        <h1 style="font-size:50px;">YAAAY 💘🥰</h1>
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="250">
+        <p style="font-size:24px;"> I LOVE YOU😘</p>
+      </div>
+    `;
+  }
+</script>
+
+
+</body>
+</html>
